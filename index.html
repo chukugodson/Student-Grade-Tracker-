@@ -1,0 +1,303 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trackademic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="mx-auto">
+    <!-- DESKTOP NAV -->
+    <!-- DESKTOP NAV -->
+    <!-- DESKTOP NAV -->
+    <nav
+      class="hidden lg:flex justify-between items-center bg-white px-20 py-6 w-full"
+    >
+      <a href="index.html"><h1 class="text-4xl font-[pacifico] text-[#1E3A8A]">TrackAdemic</h1></a>
+
+      <div class="flex gap-4">
+        <ul class="flex gap-10 text-lg text-[#111827]">
+          <li
+            class="w-[48px] h-[22px] hover:underline-[#1E3A8A] transition-transform duration-300 ease-in-out hover:-translate-y-1"
+          >
+            <a
+              href="index.html"
+              class="text-[#111827] hover:py-1 hover:underline underline underline-offset-[5px] hover:underline-offset-[5px] decoration-[#1E3A8A] decoration-1.5 hover:decoration-2 p-8 pr-8 text-center lg:p-0"
+            >
+              Home</a
+            >
+          </li>
+          <li
+            class="hover:underline hover:underline-offset-[5px] decoration-[#1E3A8A] hover:underline-[#1E3A8A] transition-transform duration-300 ease-in-out hover:-translate-y-1"
+          >
+            <a href="/about.html" class="text-[#111827]"> About</a>
+          </li>
+          <li
+            class="hover:underline hover:underline-offset-[5px] decoration-[#1E3A8A] hover:underline-[#1E3A8A] transition-transform duration-300 ease-in-out hover:-translate-y-1 mr-4"
+          >
+            <a href="/contactus.html" class="text-[#111827]"> Contact us</a>
+          </li>
+        </ul>
+        <div class="bg-[#F9FAFB]">
+          <ul class="flex justify-center items-center gap-6">
+            <li
+              class="transition-transform duration-300 ease-in-out hover:-translate-y-1"
+            >
+              <a href="./login.html" id="loginLink">
+                <span
+                  class="border border-blue-900 lg:px-10 px-4 lg:py-2 py-1 text-[20px] text-[#1E3A8A] rounded-[20px] hover:bg-[#4B61A1] hover:text-[#FFFFFF]"
+                >
+                  Login</span
+                >
+              </a>
+            </li>
+
+            <li
+              class="transition-transform duration-300 ease-in-out hover:-translate-y-1"
+            >
+              <a href="./signup.html" id="signupLink">
+                <span
+                  class="border border-blue-900 lg:px-10 px-4 lg:py-2 py-2 lg:text-[20px] text-sm text-[#1E3A8A] rounded-[20px] bg-blue-900 text-[#FFFFFF] hover:bg-[#4B61A1]"
+                >
+                  Sign Up</span
+                >
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MOBILE NAV -->
+    <!-- MOBILE NAV -->
+    <!-- MOBILE NAV -->
+    <nav class="lg:hidden bg-white px-4 py-4 w-full relative shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <a href="index.html"><h1 class="text-2xl font-[pacifico] font-bold text-[#1E3A8A]">TrackAdemic</h1></a>
+
+        <div class="flex items-center gap-3">
+          <a href="./login.html" id="loginLink">
+            <span class="border border-blue-900 px-3 py-1 text-sm text-[#1E3A8A] rounded-[20px] hover:bg-[#4B61A1] hover:text-white">Login</span>
+          </a>
+          <a href="./signup.html" id="signupLink">
+            <span class="border border-blue-900 px-3 py-1.5 text-sm text-white rounded-[20px] bg-blue-900 hover:bg-[#4B61A1]">Sign Up</span>
+          </a>
+
+          <!-- Hamburger menu -->
+          <button id="burger" aria-label="Open menu" class="cursor-pointer relative z-50 p-1">
+            <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- MOBILE MODAL -->
+      <div id="mobileNavModal" class="hidden fixed inset-0 z-60">
+        <!-- Backdrop -->
+        <div id="mobileBackdrop" class="absolute inset-0 bg-black/50"></div>
+        <!-- Sheet -->
+        <div class="absolute right-4 left-4 top-20 bg-[#E9EBF3] rounded-xl shadow-lg p-6 space-y-4">
+          <a href="index.html" class="block text-lg text-[#111827] underline underline-offset-[5px] decoration-[#1E3A8A]">Home</a>
+          <a href="about.html" class="block hover:underline underline-offset-[5px] decoration-[#1E3A8A]">About</a>
+          <a href="contactus.html" class="block hover:underline underline-offset-[5px] decoration-[#1E3A8A]">Contact us</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section
+      class="hero bg-[#F9FAFB] flex flex-col-reverse md:grid grid-cols-2 items-center justify-between lg:px-20 md:px-6 py-12"
+    >
+      <!-- Left Content -->
+      <div class="  md:w-auto w-[90%] mx-auto md:mt-0 mt-10">
+        <div class=" w-full">
+          <h1
+            class="xl:text-6xl lg:text-4xl md:text-3xl text-4xl lg:leading-relaxed xl:leading-relaxed md:text-left text-left mb-8 sm:font-400 font-semibold text-[#0D183A] font-[600] font-[Poppins]"
+          >
+            Track Students Grades and Attendance With Ease
+          </h1>
+        </div>
+
+        <p
+          class="xl:text-[20px] lg:text-md md:text-lg text-2xl md:text-left text-left text-[#111827]"
+        >
+          <span
+            class="text-[#111827] leading-relaxed font-[Poppins] block mb-8"
+          >
+            Empowering teachers, parents, and students with a simple,
+            transparent, and a real-tme tracking academic system.
+          </span>
+        </p>
+
+
+       <li class="list-none transition-transform duration-300 ease-in-out hover:-translate-y-1">
+            <div class="flex justify-center md:block">
+               <a class="border border-blue-900 bg-[#1E3A8A] md:text-[18px] text-base text-[#FFFFFF] rounded rounded-[38px] px-10 md:px-10 md:py-5 py-3 font-[500] hover:bg-[#4B61A1] " href="signup.html"> 
+             Get Started
+            </a>
+          </div>
+        </li>
+      </div>
+
+      <div class="flex justify-center items-center">
+        <img
+          class="md:w-[80%] w-[65%] mx-auto lg:w-[70%]"
+          src="./assets/images/children-classroom.png"
+          alt=" Two seperate images of children in a classroom setting"
+        />
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="py-20 bg-[#E9EBF3]">
+      <div class="grid grid md:w-[70%] lg:w-[70%] mx-auto">
+        <h1
+          class="text-xl font-[600] xl:text-4xl lg:text-4xl md:text-3xl text-xl sm:text-xl lg:leading-relaxed xl:leading-relaxed md:text-left text-center font-[Poppins] font-semibold"
+        >
+          Trackademic at the pace of change
+        </h1>
+
+        <p
+          class="xl:text-[24px] lg:text-3xl md:text-2xl sm:text-sm md:text-left text-center sm:text-xl font-400 text-[#111827] font-[Poppins]"
+        >
+          Help drive education outcomes with your learning strategy
+        </p>
+      </div>
+
+     <div class="  pt-14 ">
+      <div class=" grid lg:grid-cols-2 ">
+          <div class=" flex justify-center items-center">
+            <img class=" md:w-[80%] w-[90%] mx-auto lg:w-[70%]" src="./assets/images/adults-in-class.png" alt="Adults in a classroom setting">
+          </div>
+        <div class=" mx-auto w-[90%] leading-relaxed space-y-10 pt-20 "> 
+          <p class="text-[32px] font-[600] font-semibold font-poppins leading-relaxed "> Engage and develop your student</p>
+
+            <ul
+              class="space-y-5 text-[24px] font-poppins font-normal text-[#111827] pb-14"
+            >
+              <li class="flex items-center gap-4">
+                <img src="/assets/icons/sky-blue-dot.png" alt="" /> Cultivate a
+                learning structure in our school
+              </li>
+              <li class="flex items-center gap-4">
+                <img src="/assets/icons/purple-dot.png" alt="" /> Invest in your
+                student's growth
+              </li>
+              <li class="flex items-center gap-4">
+                <img src="/assets/icons/pink-dot (1).png" alt="" /> Track any
+                activity from where you are
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="  bg-[#F9FAFB] "> 
+       <div class="  pt-14 ">
+      <div class=" grid lg:grid-cols-2 ">
+         
+        <div class=" mx-auto w-[90%] leading-relaxed space-y-10 lg:pt-20 "> 
+          <p class="text-[32px] font-[600] font-semibold font-poppins leading-relaxed "> Helps your students stay ahead</p>
+
+          <ul class="space-y-5 text-[24px] font-poppins font-normal text-[#111827] pb-14"> 
+            <li  class="flex items-center gap-4"> <img src="/assets/icons/sky-blue-dot.png" alt=""> Bridge skill gap to increase innovation and growth</li>
+            <li  class="flex items-center gap-4"> <img src="/assets/icons/purple-dot.png" alt=""> Prepare Students for digital transformation</li>
+            <li  class="flex items-center gap-4"> <img src="/assets/icons/pink-dot (1).png" alt=""> Keep your students talent current</li>
+          </ul>
+        </div>
+
+         <div class=" flex justify-center items-center">
+            <img class=" md:w-[80%] w-[90%] mx-auto lg:w-[70%]" src="./assets/images/two-girls-reading.png" alt="Adults in a classroom setting">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-[#F0EFEFF2] w-full">
+      <div
+        class="flex flex-wrap w-[90%] md:w-[80%] justify-between mx-auto pt-10 gap-8 text-center"
+      >
+        <!-- Brand -->
+        <div class="grid w-full md:w-[30%] space-y-4">
+          <h1 class="text-[#1E3A8A] font-[pacifico] text-[24px] sm:text-[30px]">
+            TrackAdemic
+          </h1>
+          <p class="max-w-[507px]">
+            Empowering schools with smart tools to track performance,
+            communicate early, and keep connected anytime, anywhere.
+          </p>
+          <div class="justify-center flex gap-4">
+            <a href="https://web.facebook.com/?_rdc=1&_rdr#">
+              <img
+                class="transition-transform duration-300 ease-in-out hover:-translate-y-1"
+                src="./assets/icons/facebook-logo.png"
+                alt="Facebook logo"
+              />
+            </a>
+            <a href="https://x.com/">
+              <img
+                class="transition-transform duration-300 ease-in-out hover:-translate-y-1"
+                src="./assets/icons/twitter-logo.png"
+                alt="X logo (Twitter)"
+              />
+            </a>
+            <a href="https://www.instagram.com/">
+              <img
+                class="transition-transform duration-300 ease-in-out hover:-translate-y-1"
+                src="./assets/icons/insta-logo.png"
+                alt="Instagram logo"
+              />
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="grid mt-4 w-full sm:w-auto">
+          <h3 class="font-bold mb-2">LINKS</h3>
+          <a class="hover:underline hover:text-[#1E3A8A]" href="index.html"
+            >Home</a
+          >
+          <a class="hover:underline hover:text-[#1E3A8A]" href="contactus.html"
+            >Contact us</a
+          >
+          <a class="hover:underline hover:text-[#1E3A8A]" href="about.html"
+            >About</a
+          >
+        </div>
+
+        <!-- Contact -->
+        <div class="grid mt-4 w-full sm:w-auto">
+          <h3 class="font-bold mb-2">CONTACT</h3>
+          <span>123 Learning Avenue, Nigeria</span>
+          <span class="hover:underline">
+            <a href="mailto:email@trackademic.com">email@trackademic.com</a>
+          </span>
+          <span>09031420787</span>
+        </div>
+      </div>
+
+      <div class="w-full h-[40px] mt-12 pb-14">
+        <p class="text-center text-[16px] font-[Poppins]">
+          Trackademic 2025. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script src="./js/index.js"></script>
+    <script src="./js/auth.js"></script>
+  </body>
+</html>

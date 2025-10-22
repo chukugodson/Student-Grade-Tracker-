@@ -1,0 +1,56 @@
+name: Deploy Frontend to Development
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy Frontend to VPS (Dev)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            set -e
+            echo "🚀 Starting DEV frontend deployment..."
+
+            # Create dev project directory
+            mkdir -p ~/grade-tracker-fe-dev
+            cd ~/grade-tracker-fe-dev
+
+            # Clone repo if not exists, otherwise pull
+            if [ ! -d ".git" ]; then
+              echo "📦 Cloning repository for first time..."
+              if [ "$(ls -A .)" ]; then
+                echo "🧹 Cleaning leftover files..."
+                rm -rf ..?* .[!.]* *
+              fi
+              git clone -b dev git@github.com-frontend:kodecampteam/grade-tracker-fe.git .
+            else
+              echo "🔄 Pulling latest changes from dev branch..."
+              git fetch origin
+              git reset --hard origin/dev
+            fi
+
+            # Set correct permissions
+            chmod -R 755 ~/grade-tracker-fe-dev
+
+            # Test nginx configuration
+            echo "🔍 Testing nginx configuration..."
+            sudo nginx -t
+
+            # Reload nginx
+            echo "♻️  Reloading nginx..."
+            sudo systemctl reload nginx
+
+            echo "✅ Dev frontend deployment complete!"
+            echo "🌐 Frontend: https://trackademic.kode.camp/dev/"

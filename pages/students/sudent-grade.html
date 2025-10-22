@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="h-screen select-none overflow-y-scroll no-scrollbar">
+    <div class="flex">
+      <!-- Sidebar -->
+      <aside
+        id="sidebar"
+        class="hidden sm:flex w-[70%] sm:w-[18%] flex-col gap-6 leading-8 mt-1 py-6 h-screen bg-white fixed sm:static z-50"
+      >
+        <h1 class="text-3xl text-center text-[#1E3A8A] font-[pacifico]">
+          TrackAdemic
+        </h1>
+        <div class="flex flex-col gap-4 mt-3">
+          <a
+            href="./student-dashboard.html"
+            class="relative flex items-center gap-3 px-5 py-3 text-blue-600 font-medium w-full"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M22 22H2M2 11L10.126 4.5C10.6579 4.07449 11.3188 3.84267 12 3.84267C12.6812 3.84267 13.3421 4.07449 13.874 4.5L22 11M15.5 5.5V3.5C15.5 3.36739 15.5527 3.24021 15.6464 3.14645C15.7402 3.05268 15.8674 3 16 3H18.5C18.6326 3 18.7598 3.05268 18.8536 3.14645C18.9473 3.24021 19 3.36739 19 3.5V8.5M4 22V9.5M20 22V9.5"
+                stroke="#111827"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M22 22H2M2 11L10.126 4.5C10.6579 4.07449 11.3188 3.84267 12 3.84267C12.6812 3.84267 13.3421 4.07449 13.874 4.5L22 11M15.5 5.5V3.5C15.5 3.36739 15.5527 3.24021 15.6464 3.14645C15.7402 3.05268 15.8674 3 16 3H18.5C18.6326 3 18.7598 3.05268 18.8536 3.14645C18.9473 3.24021 19 3.36739 19 3.5V8.5M4 22V9.5M20 22V9.5"
+                stroke="black"
+                stroke-opacity="0.2"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M22 22H2M2 11L10.126 4.5C10.6579 4.07449 11.3188 3.84267 12 3.84267C12.6812 3.84267 13.3421 4.07449 13.874 4.5L22 11M15.5 5.5V3.5C15.5 3.36739 15.5527 3.24021 15.6464 3.14645C15.7402 3.05268 15.8674 3 16 3H18.5C18.6326 3 18.7598 3.05268 18.8536 3.14645C18.9473 3.24021 19 3.36739 19 3.5V8.5M4 22V9.5M20 22V9.5"
+                stroke="black"
+                stroke-opacity="0.2"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M15 22V17C15 15.586 15 14.879 14.56 14.44C14.122 14 13.415 14 12 14C10.585 14 9.879 14 9.44 14.44C9 14.878 9 15.585 9 17V22M14 9.5C14 10.0304 13.7893 10.5391 13.4142 10.9142C13.0391 11.2893 12.5304 11.5 12 11.5C11.4696 11.5 10.9609 11.2893 10.5858 10.9142C10.2107 10.5391 10 10.0304 10 9.5C10 8.96957 10.2107 8.46086 10.5858 8.08579C10.9609 7.71071 11.4696 7.5 12 7.5C12.5304 7.5 13.0391 7.71071 13.4142 8.08579C13.7893 8.46086 14 8.96957 14 9.5Z"
+                stroke="#111827"
+                stroke-width="1.5"
+              />
+              <path
+                d="M15 22V17C15 15.586 15 14.879 14.56 14.44C14.122 14 13.415 14 12 14C10.585 14 9.879 14 9.44 14.44C9 14.878 9 15.585 9 17V22M14 9.5C14 10.0304 13.7893 10.5391 13.4142 10.9142C13.0391 11.2893 12.5304 11.5 12 11.5C11.4696 11.5 10.9609 11.2893 10.5858 10.9142C10.2107 10.5391 10 10.0304 10 9.5C10 8.96957 10.2107 8.46086 10.5858 8.08579C10.9609 7.71071 11.4696 7.5 12 7.5C12.5304 7.5 13.0391 7.71071 13.4142 8.08579C13.7893 8.46086 14 8.96957 14 9.5Z"
+                stroke="black"
+                stroke-opacity="0.2"
+                stroke-width="1.5"
+              />
+              <path
+                d="M15 22V17C15 15.586 15 14.879 14.56 14.44C14.122 14 13.415 14 12 14C10.585 14 9.879 14 9.44 14.44C9 14.878 9 15.585 9 17V22M14 9.5C14 10.0304 13.7893 10.5391 13.4142 10.9142C13.0391 11.2893 12.5304 11.5 12 11.5C11.4696 11.5 10.9609 11.2893 10.5858 10.9142C10.2107 10.5391 10 10.0304 10 9.5C10 8.96957 10.2107 8.46086 10.5858 8.08579C10.9609 7.71071 11.4696 7.5 12 7.5C12.5304 7.5 13.0391 7.71071 13.4142 8.08579C13.7893 8.46086 14 8.96957 14 9.5Z"
+                stroke="black"
+                stroke-opacity="0.2"
+                stroke-width="1.5"
+              />
+            </svg>
+
+            <span
+              class="font-400 font-[Poppins] text-[24px] leading-[1.5] text-[#111827]"
+              >Dashboard</span
+            >
+          </a>
+          <a
+            href="./student-atendance.html"
+            class="relative flex items-center gap-3 px-5 py-3 text-blue-600 font-medium w-full"
+          >
+            <svg
+              width="24"
+              height="25"
+              viewBox="0 0 24 25"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 11.5C14.4853 11.5 16.5 9.48528 16.5 7C16.5 4.51472 14.4853 2.5 12 2.5C9.51472 2.5 7.5 4.51472 7.5 7C7.5 9.48528 9.51472 11.5 12 11.5Z"
+                stroke="#111827"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12 11.5C14.4853 11.5 16.5 9.48528 16.5 7C16.5 4.51472 14.4853 2.5 12 2.5C9.51472 2.5 7.5 4.51472 7.5 7C7.5 9.48528 9.51472 11.5 12 11.5Z"
+                stroke="black"
+                stroke-opacity="0.2"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12 11.5C14.4853 11.5 16.5 9.48528 16.5 7C16.5 4.51472 14.4853 2.5 12 2.5C9.51472 2.5 7.5 4.51472 7.5 7C7.5 9.48528 9.51472 11.5 12 11.5Z"
+                stroke="black"
+                stroke-opacity="0.2"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M2.5 22.5C2.5 18.2815 5.5875 14.344 8.2 13.5C8.2 13.5 10.575 16.0315 12 17.719L15.8 13.5C17.9375 13.7815 21.5 18.2815 21.5 22.5"
+                stroke="#111827"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M2.5 22.5C2.5 18.2815 5.5875 14.344 8.2 13.5C8.2 13.5 10.575 16.0315 12 17.719L15.8 13.5C17.9375 13.7815 21.5 18.2815 21.5 22.5"
+                stroke="black"
+                stroke-opacity="0.2"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M2.5 22.5C2.5 18.2815 5.5875 14.344 8.2 13.5C8.2 13.5 10.575 16.0315 12 17.719L15.8 13.5C17.9375 13.7815 21.5 18.2815 21.5 22.5"
+                stroke="black"
+                stroke-opacity="0.2"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M1 22.5H23"
+                stroke="#111827"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M1 22.5H23"
+                stroke="black"
+                stroke-opacity="0.2"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M1 22.5H23"
+                stroke="black"
+                stroke-opacity="0.2"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <span
+              class="font-400 font-[Poppins] text-[24px] leading-[1.5] text-[#111827]"
+              >Attendance</span
+            >
+          </a>
+          <a
+            href="./sudent-grade.html"
+            class="relative flex items-center gap-3 px-5 py-3 bg-[#0A4BFF1A] text-blue-600 font-medium w-full"
+          >
+            <span
+              class="absolute left-0 top-0 h-full w-1 bg-[#1E3A8A] rounded-r"
+            ></span>
+
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14.5645 0.00390625L20.9961 6.43555V15.0332L19.5039 16.5254V7.5H19.5V7.49609H13.5039V1.5H13.5V1.49609H3V1.5H2.99609V22.5H3V22.5039H13.4961V23.9961H1.50391V0.00390625H14.5645ZM23.7715 17.0273L17.25 23.5596L14.1025 20.4023L15.1523 19.3525L17.2471 21.4365L16.5391 22.1484L17.2529 21.4365L22.7217 15.9775L23.7715 17.0273ZM14.959 14.6592L13.9102 15.709L12.0029 13.8018L11.9961 13.8086V20.2461H10.5039V13.8047H10.4941L8.58984 15.709L7.54004 14.6592L11.25 10.9395L14.959 14.6592ZM14.9961 2.57031V6H15V6.00391H18.4336V5.99414L15.0029 2.56348L14.9961 2.57031Z"
+                fill="#1E3A8A"
+                stroke="#1E3A8A"
+                stroke-width="0.0078125"
+              />
+            </svg>
+
+            <span
+              class="font-400 font-[Poppins] text-[24px] leading-[1.5] text-[#111827]"
+              >Grade</span
+            >
+          </a>
+        </div>
+      </aside>
+
+      <main class="flex-1 py-2">
+        <div
+          class="flex sm:justify-end justify-between items-center px-4 sm:px-6"
+        >
+          <button id="menuBtn" class="sm:hidden p-2 z-[300]">
+            <svg
+              class="w-8 h-8 text-gray-800"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+
+          <h1
+            id="addTeacherBtn"
+            class="text-2xl sm:text-3xl text-[#1E3A8A] font-[pacifico] sm:hidden"
+          >
+            Trackademic
+          </h1>
+
+          <div class="relative inline-block">
+            <!-- Profile button -->
+            <!-- Profile button -->
+            <button
+              id="profileToggleBtn"
+              class="flex items-center gap-2 sm:gap-4 py-2 px-3 sm:px-4 rounded-full bg-gray-300 text-black ml-auto"
+            >
+              <img
+                id="profilePic"
+                src="../../assets/images/Ellipse 4.png"
+                alt="Profile"
+                class="w-8 h-8 sm:w-10 sm:h-10 rounded-full"
+              />
+              <div class="xs:block text-sm sm:text-base leading-tight">
+                <p id="userName">Agnes</p>
+                <p class="capitalize text-[#1E3A8A]" id="userRole">Admin</p>
+              </div>
+
+              <svg
+                id="cardToggleIcon"
+                class="w-4 h-4 sm:w-5 sm:h-5 cursor-pointer transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M19 9l-7 7-7-7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                />
+              </svg>
+            </button>
+
+            <!-- Profile card -->
+            <div
+              id="profileCard"
+              class="hidden absolute right-0 mt-2 w-60 bg-gray-100 rounded-lg shadow-lg overflow-hidden z-[300]"
+            >
+              <div class="flex flex-col items-center p-4">
+                <img
+                  src="../../assets/images/Ellipse 4.png"
+                  alt="Profile"
+                  class="w-19.5 h-19.5 rounded-full mb-3"
+                />
+                <h3
+                  class="text-lg font-semibold text-gray-900"
+                  id="profileUserName"
+                >
+                  <span class="capitalize"></span> <span></span>
+                </h3>
+                <p class="text-sm text-gray-500" id="profileUserEmail"></p>
+              </div>
+
+              <div class="border-t"></div>
+
+              <div class="p-4 space-y-3 bg-[#E9EBF3]">
+                <a
+                  href="../../profilepage.html"
+                  class="flex items-center text-gray-700 hover:text-blue-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5 mr-2"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5.121 17.804A13.937 13.937 0 0112 15c2.485 0 4.78.732 6.879 2.001M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                  View Profile
+                </a>
+
+                <a
+                  href="../../passwordReset.html"
+                  class="flex items-center text-gray-700 hover:text-blue-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5 mr-2"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 11c0-1.105-.895-2-2-2s-2 .895-2 2c0 1.105.895 2 2 2s2-.895 2-2zM21 21H3V5a2 2 0 012-2h12a2 2 0 012 2v16z"
+                    />
+                  </svg>
+                  Change Password
+                </a>
+
+                <a
+                  id="logoutBtn"
+                  href="#"
+                  class="flex items-center text-red-500 hover:text-red-700"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5 mr-2 transition-transform duration-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 11-4 0v-1m0-8V7a2 2 0 114 0v1"
+                    />
+                  </svg>
+                  Log out
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gray-100 box-border px-4 sm:px-2 mt-3 h-full">
+          <div
+            class="bg-[#1E3A8A] rounded-[12px] p-8 mb-8 text-white grid grid-cols-2"
+          >
+            <div>
+              <h1
+                id="userFullName"
+                class="sm:text-5xl text-3xl font-bold mb-2 tracking-tight capitalize"
+              ></h1>
+              <h2 class="sm:text-2xl font-bold mb-2 tracking-tight">
+                <span id="studentClassLevel"></span>
+              </h2>
+            </div>
+
+            <div
+              class="sm:ml-[45%] sm:mt-8 grid grid-cols-1 text-left sm:grid-cols-2"
+            >
+              <div class="grid grid-row mx-4">
+                <span class="text-[24px] font-[700] font-[Poppins] text-bold"
+                  >class</span
+                ><span id="studentClassName" class="text-[20px]"></span>
+              </div>
+              <div class="grid grid-row mx-4">
+                <span class="text-[24px] font-[700] font-[Poppins] text-bold"
+                  >Term</span
+                ><span id="currentTermDisplay" class="text-[20px]"
+                  >Loading...</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="ml-10 text-2xl font-semiBold">View grades here</div>
+
+          <div
+            class="mt-6 overflow-x-auto rounded-[20px] px-4 bg-white w-[95%] sm:ml-8"
+          >
+            <table
+              class="w-full divide-y divide-gray-200 text-sm text-center pt-6"
+            >
+              <thead class="bg-[#0A4BFF1A]">
+                <tr class="h-14 text-[12px] sm:text-lg">
+                  <th
+                    class="px-3 py-2 font-semibold text-gray-900 font-[Poppins] sm:text-[20px] text-center"
+                  >
+                    Subject
+                  </th>
+                  <th
+                    class="px-3 py-2 font-semibold text-gray-900 font-[Poppins] sm:text-[20px] text-center"
+                  >
+                    CA
+                  </th>
+                  <th
+                    class="px-3 py-2 font-semibold text-gray-900 font-[Poppins] sm:text-[20px] text-center"
+                  >
+                    Exams
+                  </th>
+                  <th
+                    class="px-3 py-2 font-semibold text-gray-900 font-[Poppins] sm:text-[20px] text-center"
+                  >
+                    Total
+                  </th>
+                  <th
+                    class="px-3 py-2 font-semibold text-gray-900 font-[Poppins] sm:text-[20px] text-center"
+                  >
+                    Remark
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody
+                id="scoresTableBody"
+                class="bg-white divide-y divide-gray-200"
+              >
+                <!-- Loading spinner row -->
+                <tr id="loadingRow">
+                  <td colspan="5" class="py-8 text-center">
+                    <div class="flex justify-center items-center space-x-3">
+                      <!-- Spinner -->
+                      <div
+                        class="w-6 h-6 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"
+                      ></div>
+                      <span class="text-gray-600 font-medium">Loading...</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div
+          id="logoutModal"
+          class="hidden fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-[1000]"
+        >
+          <div class="bg-white rounded-lg shadow-lg p-6 w-[90%] max-w-md">
+            <h2 class="text-lg font-semibold mb-4">
+              Are you sure you want to log out?
+            </h2>
+            <div class="flex justify-end gap-4">
+              <button
+                id="cancelLogout"
+                class="px-4 py-2 rounded-lg bg-gray-300 hover:bg-gray-400"
+              >
+                Cancel
+              </button>
+              <button
+                id="confirmLogout"
+                class="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700"
+              >
+                Log out
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="../../js/logout.js"></script>
+    <!-- <script src="../..//js/pages/teacher.js"></script> -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="../../js/pages/studendent-dashboard/student-grade.js"></script>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trackademic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-100">
+    <!-- Mobile-only faint background image layer -->
+    <div class="sm:hidden fixed inset-0 -z-10 overflow-hidden">
+      <img src="./assets/images/auth-bg.png" alt="background" class="w-full h-full object-cover opacity-10" />
+    </div>
+    <main class="relative max-w-full mx-auto max-h-full my-auto h-screen sm:h-screen">
+      <div
+        class="mx-auto flex flex-col sm:flex-row justify-center items-center"
+      >
+        <div
+          class="w-full sm:w-1/2 h-screen flex flex-col justify-center relative hidden sm:block"
+        >
+          <img
+            class="w-[80.09%] h-[50vh] z-[-10]"
+            src="./assets/images/Union (1).png"
+            alt="first union image"
+          />
+
+          <div
+            class="absolute top-1/2 left-[6%] -translate-y-1/2 text-[#1E3A8A] font-[pacifico] font-normal text-[clamp(28px,2.5vw,37px)] leading-[1.5]"
+          >
+            Trackademic
+          </div>
+
+          <img
+            class="w-[81.26%] h-[50vh] z-[-10]"
+            src="./assets/images/Union (2).png"
+            alt="second union image"
+          />
+        </div>
+
+        <div class="sm:hidden">
+          <div
+            class="my-6 mt-8 text-[#1E3A8A] font-[pacifico] font-normal text-[clamp(28px,2.5vw,37px)] leading-[1.5]"
+          >
+            <a href="./index.html">Trackademic</a>
+          </div>
+        </div>
+
+        <div class="my-auto gap-10 sm:gap-6 sm:w-[50%] mx-auto sm:pl-20 w-full">
+          <div class="w-full sm:w-[86%] px-4 sm:px-0">
+            <div class="text-center">
+              <h2
+                class="text-[2.4rem] font-[700] leading-[1.5] font-bold mb-4 text-gray-800"
+              >
+                LOG IN
+              </h2>
+            </div>
+
+            <form id="loginForm" action="#" method="POST" class="space-y-3">
+              <div>
+                <label class="block text-[14px] font-semibold text-black"
+                  >Email</label
+                >
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="Input Email"
+                  class="w-full mt-1 p-3 border bg-gray-100 border-gray-800 rounded-[10px] focus:ring-1 focus:ring-blue-500 focus:outline-none transform transition-transform duration-300 focus:scale-[1.01]"
+                />
+
+                <p
+                  id="emailMessage"
+                  class="text-red-600 text-sm mt-1 hidden"
+                ></p>
+              </div>
+
+              <div class="mt-4 mb-4">
+                <div class="mt-4">
+                  <label class="block text-[14px] font-semibold text-black">
+                    Password
+                  </label>
+                  <div class="relative w-full">
+                    <input
+                      id="password"
+                      name="password"
+                      type="password"
+                      placeholder="Input Password"
+                      class="w-full mt-1 p-3 pr-12 border bg-gray-100 border-gray-800 rounded-[10px] focus:ring-1 focus:ring-blue-500 focus:outline-none transform transition-transform duration-300 focus:scale-[1.01]"
+                    />
+                    <button
+                      type="button"
+                      id="togglePassword"
+                      class="absolute right-3 top-1/2 -translate-y-1/2"
+                    >
+                      <i id="eyeOpen" data-lucide="eye"></i>
+                      <i
+                        id="eyeClosed"
+                        data-lucide="eye-off"
+                        class="hidden"
+                      ></i>
+                    </button>
+                  </div>
+                </div>
+
+                <p
+                  id="passwordMessage"
+                  class="text-red-600 text-sm mt-1 hidden"
+                ></p>
+              </div>
+
+              <div class="text-center">
+                <div class="w-full text-right mt-1">
+                  <a href="#" class="text-sm text-[#1E3A8A] mr-2"
+                    >Forgot Password?</a
+                  >
+                </div>
+                <button
+                  id="loginBtn"
+                  type="submit"
+                  disabled
+                  class="w-full rounded-[23px] mt-2 bg-[#1E3A8A] text-white py-3 font-medium transition hover:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed transform transition duration-300 hover:-translate-y-1"
+                >
+                  Log in
+                </button>
+                <p id="loadingText" style="display: none">Loading...</p>
+
+                <div class="mt-2 py-1">
+                  <span>Don’t have an account? </span>
+                  <span
+                    class="text-[#1E3A8A] inline-block transform transition duration-300 hover:scale-[1.02] hover:-translate-y-0.5"
+                  >
+                    <a href="./signup.html"><b>Sign up</b></a>
+                  </span>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div
+        id="toast-container"
+        class="fixed top-5 right-5 space-y-3 z-50"
+      ></div>
+    </main>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="./js/login.js"></script>
+    <script src="./js/modals.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // ✅ Initialize Lucide AFTER the DOM is ready
+        lucide.createIcons();
+
+        const passwordInput = document.getElementById("password");
+        const eyeOpen = document.getElementById("eyeOpen");
+        const eyeClosed = document.getElementById("eyeClosed");
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", () => {
+          const isPassword = passwordInput.type === "password";
+          passwordInput.type = isPassword ? "text" : "password";
+
+          eyeOpen.classList.toggle("hidden", !isPassword);
+          eyeClosed.classList.toggle("hidden", isPassword);
+        });
+      });
+    </script>
+  </body>
+</html>

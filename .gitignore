@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Generated files
+css/tailwind.css
+
+# Environment and IDE
+.vscode/
+.DS_Store
+*.log

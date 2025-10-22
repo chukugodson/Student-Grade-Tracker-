@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Header -->
+    <div class="flex items-center justify-between p-6">
+      <button
+        id="backBtn"
+        class="mb-6 flex items-center gap-2 text-[#4269D9] hover:text-blue-700 font-medium mt-6 ml-4 sm:ml-10 hidden sm:flex"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="w-5 h-5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M10.5 19.5L3 12l7.5-7.5M21 12H3"
+          />
+        </svg>
+        Back
+      </button>
+
+      <button
+        id="saveBtn"
+        class="text-gray-800 hover:text-black font-medium text-sm"
+      >
+        Save
+      </button>
+    </div>
+
+    <div class="flex flex-col items-center flex-1 px-6">
+      <h2 class="text-xl font-medium mb-6">Edit Profile</h2>
+
+      <div class="relative">
+        <img
+          id="profilePreview"
+          src="../../assets/images/Ellipse 4.png"
+          alt="Profile"
+          class="w-28 h-28 rounded-full object-cover"
+        />
+        <label
+          for="profilePic"
+          class="absolute bottom-1 right-1 bg-white border rounded-full p-1 cursor-pointer shadow"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-6 h-6 text-gray-400"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6.75 7.5l1.2-2.4A1.5 1.5 0 019.3 4.5h5.4a1.5 1.5 0 011.35.6l1.2 2.4h1.2A1.5 1.5 0 0120 9v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 18V9A1.5 1.5 0 015.5 7.5h1.25z"
+              fill="currentColor"
+            />
+            <circle
+              cx="12"
+              cy="13.5"
+              r="3.75"
+              fill="white"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+          </svg>
+        </label>
+        <input type="file" id="profilePic" class="hidden" accept="image/*" />
+      </div>
+
+      <!-- Form -->
+      <form id="profileForm" class="w-full max-w-md mt-8 space-y-6">
+        <div>
+          <label class="block font-semibold text-gray-800">First Name</label>
+          <input
+            id="firstName"
+            type="text"
+            class="w-full border-b border-gray-300 focus:outline-none py-2 text-gray-600"
+          />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-800">Last Name</label>
+          <input
+            id="lastName"
+            type="text"
+            class="w-full border-b border-gray-300 focus:outline-none py-2 text-gray-600"
+          />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-800">Email</label>
+          <input
+            id="email"
+            type="email"
+            readonly
+            class="w-full border-b border-gray-300 py-2 text-gray-600 cursor-not-allowed bg-gray-100"
+          />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-800">Phone Number</label>
+          <div class="flex">
+            <input
+              id="phoneNumber"
+              type="text"
+              placeholder="+2348012345678"
+              class="flex-1 border-b border-gray-300 focus:outline-none py-2 text-gray-600"
+            />
+          </div>
+          <p class="text-xs text-gray-500 mt-1">
+            Phone must start with a country code (e.g., +234, +1).
+          </p>
+        </div>
+      </form>
+      <div
+        id="toast-container"
+        class="fixed top-5 right-5 space-y-3 z-50"
+      ></div>
+    </div>
+    <div id="toast-container" class="fixed top-5 right-5 space-y-3 z-50"></div>
+    <script src="./js/modals.js"></script>
+    <script>
+      const BASE_URL = "https://be.trackademic.kode.camp/api/v1";
+      const token = localStorage.getItem("token");
+
+      const firstNameEl = document.getElementById("firstName");
+      const lastNameEl = document.getElementById("lastName");
+      const emailEl = document.getElementById("email");
+      const phoneNumberEl = document.getElementById("phoneNumber");
+      const profilePicEl = document.getElementById("profilePic");
+      const profilePreviewEl = document.getElementById("profilePreview");
+
+      let initialFirst = "";
+      let initialLast = "";
+      let initialEmail = "";
+      let initialPhone = "";
+
+      window.addEventListener("DOMContentLoaded", () => {
+        initialFirst = localStorage.getItem("firstName") || "";
+        initialLast = localStorage.getItem("lastName") || "";
+        initialEmail = localStorage.getItem("email") || "";
+        initialPhone = localStorage.getItem("phone") || "";
+
+        firstNameEl.value = initialFirst;
+        lastNameEl.value = initialLast;
+        emailEl.value = initialEmail;
+        phoneNumberEl.value = initialPhone;
+      });
+
+      profilePicEl.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          profilePreviewEl.src = URL.createObjectURL(file);
+        }
+      });
+
+      document.getElementById("backBtn").addEventListener("click", () => {
+        window.history.back();
+      });
+
+      document.getElementById("saveBtn").addEventListener("click", async () => {
+        try {
+          if (
+            firstNameEl.value !== initialFirst ||
+            lastNameEl.value !== initialLast
+          ) {
+            await fetch(`${BASE_URL}/profile`, {
+              method: "PATCH",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+              body: JSON.stringify({
+                firstName: firstNameEl.value,
+                lastName: lastNameEl.value,
+              }),
+            });
+            alert(err || "Name updated successfully!");
+          }
+
+          if (phoneNumberEl.value !== initialPhone) {
+            const phone = phoneNumberEl.value.trim();
+
+            if (!phone.startsWith("+")) {
+              alert("Please include a country code (e.g., +2348012345678).");
+              return;
+            }
+
+            await fetch(`${BASE_URL}/profile/phone-number`, {
+              method: "PATCH",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+              body: JSON.stringify({ phone }),
+            });
+            alert("Phone updated!");
+          }
+
+          if (profilePicEl.files.length > 0) {
+            const formData = new FormData();
+            formData.append("profilePic", profilePicEl.files[0]);
+
+            await fetch(`${BASE_URL}/photo-uploads`, {
+              method: "POST",
+              headers: { Authorization: `Bearer ${token}` },
+              body: formData,
+            });
+            alert("Profile picture updated!");
+          }
+        } catch (err) {
+          console.error("Update failed:", err);
+          console.log(err);
+          //   alert("Something went wrong.");
+        }
+      });
+    </script>
+  </body>
+</html>

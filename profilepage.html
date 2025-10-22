@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-50 min-h-screen">
+    <!-- Back button -->
+    <button
+      id="backBtn"
+      class="mb-6 flex items-center gap-2 text-[#4269D9] hover:text-blue-700 font-medium mt-6 ml-4 sm:ml-10 hidden sm:flex"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="w-5 h-5"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M10.5 19.5L3 12l7.5-7.5M21 12H3"
+        />
+      </svg>
+      Back
+    </button>
+
+    <div class="flex items-center justify-center px-4">
+      <div class="w-full max-w-3xl p-6">
+        <div class="text-center">
+          <h2
+            class="text-2xl sm:text-[36px] font-[400] text-gray-800 leading-snug"
+          >
+            My Profile
+          </h2>
+          <p class="text-lg sm:text-[20px] text-gray-500">
+            Edit and update your profile
+          </p>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row items-center sm:items-start justify-between my-[30px] sm:my-[51px] gap-6 sm:gap-0"
+        >
+          <div class="flex items-center space-x-4">
+            <img
+              src="../assets/images/Ellipse 4.png"
+              alt="Profile"
+              class="w-[80px] h-[80px] rounded-full object-cover"
+            />
+            <div>
+              <h3
+                id="profileName"
+                class="text-gray-800 font-[600] text-xl sm:text-[32px]"
+              >
+                Loading...
+              </h3>
+              <p
+                id="profileEmail"
+                class="text-gray-500 text-base sm:text-[24px] font-[400]"
+              >
+                Loading...
+              </p>
+            </div>
+          </div>
+          <button
+            onclick="window.location.href='./edit-profile.html';"
+            id="openEdit"
+            class="flex items-center gap-1 border px-4 py-1.5 rounded-full text-sm sm:text-lg text-[#4269D9] hover:bg-gray-100"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"
+              />
+            </svg>
+            Edit
+          </button>
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 gap-y-[40px] sm:gap-y-[78px] gap-x-6 sm:gap-x-[250px] text-gray-700 text-xl sm:text-[32px] font-[600]"
+        >
+          <div>
+            <p>First Name</p>
+            <p
+              id="firstName"
+              class="text-gray-500 text-base sm:text-[24px] font-[400]"
+            >
+              Loading...
+            </p>
+          </div>
+          <div>
+            <p>Last Name</p>
+            <p
+              id="lastName"
+              class="text-gray-500 text-base sm:text-[24px] font-[400]"
+            >
+              Loading...
+            </p>
+          </div>
+          <div>
+            <p>Email Address</p>
+            <p
+              id="email"
+              class="text-gray-500 text-base sm:text-[24px] font-[400]"
+            >
+              Loading...
+            </p>
+          </div>
+          <div>
+            <p>Phone Number</p>
+            <p
+              id="phoneNumber"
+              class="text-gray-500 text-base sm:text-[24px] font-[400]"
+            >
+              Loading...
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const token = localStorage.getItem("token");
+
+      async function loadProfile() {
+        try {
+          const res = await fetch(
+            "https://be.trackademic.kode.camp/api/v1/profile",
+            {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+            }
+          );
+
+          if (!res.ok) throw new Error("Failed to fetch profile");
+
+          const data = await res.json();
+
+          document.getElementById(
+            "profileName"
+          ).textContent = `${data.firstName} ${data.lastName}`;
+          document.getElementById("profileEmail").textContent = data.email;
+
+          document.getElementById("firstName").textContent = data.firstName;
+          document.getElementById("lastName").textContent = data.lastName;
+          document.getElementById("email").textContent = data.email;
+
+          document.getElementById("phoneNumber").textContent =
+            data.phoneNumber && data.phoneNumber.trim() !== ""
+              ? data.phoneNumber
+              : "No phone number";
+        } catch (err) {
+          console.error(err);
+          alert("Could not load profile.");
+        }
+      }
+
+      document.getElementById("backBtn").addEventListener("click", () => {
+        window.history.back();
+      });
+
+      loadProfile();
+    </script>
+  </body>
+</html>
